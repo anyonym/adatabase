@@ -1,5 +1,9 @@
 # README Adatabase
 
+## Initialiser la base de données
+
+=> Doit répondre à la question : comment initialiser la base en trois commandes
+
 ## Choix de conception
 
 ### Organisation des données
@@ -17,7 +21,7 @@ Par souci de traçabilité, l'état et les statuts des objets sont définis en E
 
 Le traitement des objets HS en pièces détachées ainsi que leur évacuation vers une filière de recyclage sont définis comme paramètres booléen pour chaque objet (false par défaut, à modifier selon le cas).
 
-Pour chaque réparation, le temps de réparation par objet est défini comme paramètre à renseigner. Le volume d'heures nécessaires pour un ou plusieurs objets est donc une donnée de calcul qui permettra de dresser un bilan quantifiable.
+Pour chaque réparation, le temps de réparation par objet est défini comme paramètre à renseigner. Le volume d'heures nécessaires pour un ou plusieurs objets est donc une donnée de calcul qui facilite l'extraction d'un bilan quantifiable.
 
 ### Modèle Entités-Associations
 ![ALT](./conception/schema-entites-assocations.png)
@@ -27,7 +31,3 @@ Pour chaque réparation, le temps de réparation par objet est défini comme par
 
 ### Arbre des dépendances
 ![ALT](./conception/arbre-dependances.png)
-
-## Initialiser la base de données
-
-=> Doit répondre à la question : comment initialiser la base en trois commandes
