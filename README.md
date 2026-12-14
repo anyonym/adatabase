@@ -1,7 +1,7 @@
 # README Adatabase
 
-
 ## Choix de conception
+
 ### Organisation des données
 2 tables pour les catégories de personnes :
 - personne : regroupe l'ensemble de l'écosystème humain de la Remise. Les donneurs, les acheteurs, les bénévoles et les participants aux ateliers.
@@ -25,7 +25,9 @@ Pour chaque réparation, le temps de réparation par objet est défini comme par
 ### Modèle Logique des Traitements
 ![ALT](./conception/modele-logique.png)
 
-### Arbre de dépendances
+### Arbre des dépendances
 ![ALT](./conception/arbre-dependances.png)
+
+## Initialiser la base de données
 
 => Doit répondre à la question : comment initialiser la base en trois commandes
