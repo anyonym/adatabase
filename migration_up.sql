@@ -8,7 +8,7 @@ CREATE TYPE statut AS ENUM ('Arrivé', 'En réparation', 'En rayon', 'Vendu', 'R
 CREATE TYPE reglement AS ENUM ('Espèces', 'Carte Bancaire', 'Chèque');
 
 CREATE TABLE personne (
-  id SERIAL PRIMARY KEY,
+  idPersonne SERIAL PRIMARY KEY,
   nom VARCHAR (50) NOT NULL,
   prenom VARCHAR (50) NOT NULL,
   tel NUMERIC (10) NOT NULL,
@@ -16,20 +16,20 @@ CREATE TABLE personne (
 );
 
 CREATE TABLE competence (
-  id INTEGER PRIMARY KEY,
+  idCompetence INTEGER PRIMARY KEY,
   libelleComp VARCHAR (50) NOT NULL
 );
 
 CREATE TABLE benevole (
-  id SERIAL PRIMARY KEY,
+  idBenevole SERIAL PRIMARY KEY,
   personne_id INTEGER NOT NULL REFERENCES personne(id),
-  nbReparation NUMERIC (2) NOT NULL,
   date_adhesion DATE NOT NULL
+  nbReparation NUMERIC (2) NOT NULL,
 );
 
 CREATE TABLE objet (
-  id SERIAL PRIMARY KEY,
-  personne_id INTEGER NOT NULL REFERENCES personne(id),
+  idObjet SERIAL PRIMARY KEY,
+  idPersonne INTEGER NOT NULL REFERENCES personne(id),
   depotObjet depot DEFAULT 'Dépôt',
   dateReception TIMESTAMP NOT NULL,
   categorieObjet VARCHAR (50) NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE objet (
 
 CREATE TABLE vente (
   numFacture SERIAL PRIMARY KEY,
-  personne_id INTEGER NOT NULL REFERENCES personne(id),
+  idPersonne INTEGER NOT NULL REFERENCES personne(id),
   venteAdherent BOOLEAN DEFAULT false,
   totalPrixVente NUMERIC (8) NOT NULL,
   dateVente TIMESTAMP NOT NULL,
@@ -50,16 +50,16 @@ CREATE TABLE vente (
 );
 
 CREATE TABLE atelier (
-  id SERIAL PRIMARY KEY,
-  benevole_id INTEGER NOT NULL REFERENCES benevole(id),
-  libelleAtelier VARCHAR (50) NOT NULL,
+  libelleAtelier VARCHAR (50) NOT NULL UNIQUE PRIMARY KEY,
+  idBenevole INTEGER NOT NULL REFERENCES benevole(id),
   dateAtelier DATE NOT NULL,
+  dureeAtelier NUMERIC (2) NOT NULL,
   nbPlaces NUMERIC (2) NOT NULL
 );
 
 CREATE TABLE reparation (
-  id SERIAL PRIMARY KEY,
-  objet_id INTEGER NOT NULL REFERENCES objet(id),
+  idReparation SERIAL PRIMARY KEY,
+  idObjet INTEGER NOT NULL REFERENCES objet(id),
   tempsReparation NUMERIC (3),
   piecesDetachees BOOLEAN DEFAULT false,
   recyclage BOOLEAN DEFAULT false
