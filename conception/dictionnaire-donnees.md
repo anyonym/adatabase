@@ -33,7 +33,6 @@
 | inscritAtelier | idPersonne | Numérique | 5 | - | - | 
 | presentAtelier | Si présent à l'atelier | Booléen | - | - | false par défaut |
 | idReparation | - | Numerique | 5 | obligatoire | - |				
-| reparePar | idBenevole | Numérique | 5 | Obligatoire | - |
 | tempsReparation | Temps consacré à la réparation en heures | Numérique | 3 | Obligatoire | - |
 | piecesDetachees | Si objet HS démonté pour pièces | Booléen | - | - | false par défaut |
 | recylage | Si objet HS mis au recyclage | Booléen | - | - | false par défaut |
