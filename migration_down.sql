@@ -1,24 +1,24 @@
 -- Active: 1797260771797@@127.0.0.1@5432@adatabase
 DELETE 
-FROM reparation
+FROM reparation;
 
 DELETE 
-FROM atelier
+FROM atelier;
 
 DELETE 
-FROM vente
+FROM vente;
 
 DELETE 
-FROM objet
+FROM objet;
 
 DELETE 
-FROM benevole
+FROM benevole;
 
 DELETE 
-FROM competence
+FROM competence;
 
 DELETE 
-FROM personne
+FROM personne;
 
 DROP TABLE IF EXISTS reparation;
 

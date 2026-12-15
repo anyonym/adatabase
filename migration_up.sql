@@ -5,7 +5,7 @@ CREATE TYPE etat AS ENUM ('Bon état', 'A réparer', 'Hors Service');
 
 CREATE TYPE statut AS ENUM ('Arrivé', 'En réparation', 'En rayon', 'Vendu', 'Recyclé');
 
-CREATE TYPE reglement AS ENUM ('Espèces', 'Carte bancaire', 'Chèque');
+CREATE TYPE reglement AS ENUM ('Espèces', 'Carte Bancaire', 'Chèque');
 
 CREATE TABLE personne (
   id SERIAL PRIMARY KEY,
