@@ -1,5 +1,5 @@
 -- Active: 1797260771797@@127.0.0.1@5432@adatabase
-INSERT INTO personne (idPersonne, nom, prenom, tel, mail)
+INSERT INTO personne (nom, prenom, tel, mail)
 VALUES
   ('Briand', 'Gregory', '0609321654', 'gregoo@exemple.com'),
   ('Delcourt', 'Marc', '0798746543', 'm.delcourt@exemple.com'),
@@ -23,16 +23,119 @@ VALUES
   ('Girard', 'Philippe', '0634567890', 'philippegirard1@exemple.com'),
   ('Cheng', 'Julien', '0794357139', 'j.cheng@exemple.com'),
   ('Ndiaye', 'Maurice', '0623456789', 'ndiayem@exemple.com'),
-  ('Doris', 'Camille', '0660319755', 'dodocamille@exemple.com'),
+  ('Doris', 'Camille', '0660319755', 'dodocamille@exemple.com')
 RETURNING *;
 
-INSERT INTO competence (idCompetence, libelleComp)
+INSERT INTO competence (libelleComp)
 VALUES
   ('couture'),
-  ('électricité')
+  ('électricité'),
   ('informatique'),
   ('mécanique'),
   ('menuiserie'),
-  ('vente'),
+  ('vente')
 RETURNING *;
 
+INSERT INTO benevole (idPersonne, dateAdhesion, nbReparation)
+VALUES
+  (1, '2024-02-19', 35),
+  (2,'2025-09-12', 16),
+  (3, '2024-02-19', 12),
+  (4, '2026-01-27', 4),
+  (5, '2025-02-24', 11),
+  (6, '2024-09-29', 24),
+  (7, '2024-02-19', 35),
+  (8, '2025-09-24', 15),
+  (9, '2026-07-09', 7),
+  (10, '2024-02-19', 3),
+  (11, '2024-11-12', 21),
+  (12, '2024-09-10', 19)
+RETURNING *;
+
+INSERT INTO objet (idPersonne, nomObjet, depotObjet, dateReception, categorieObjet, etatReception, poidsObjet, statutObjet, dateBoutique, prixObjet)
+VALUES
+  (1, 'tabouret de bar', 'Dépôt', '2026-06-24', 'mobilier', 'Bon état', 9, 'En rayon', '2026-06-26', 20.00),
+  (1, 'tabouret de bar', 'Dépôt', '2026-06-24', 'mobilier', 'Bon état', 9, 'En rayon', '2026-06-26', 20.00),
+  (1, 'tabouret de bar', 'Dépôt', '2026-06-24', 'mobilier', 'A réparer', 9, 'En réparation', null, null),
+  (1, 'appareil à raclette', 'Dépôt', '2026-06-24', 'électroménager', 'A réparer', 1.2, 'Vendu', '2026-08-28', 15.00),
+  (2, 'cocotte de cuisson', 'Dépôt', '2026-02-11', 'vaisselle', 'Bon état', 1.5, 'Vendu', '2026-02-11', 25.00),
+  (2, 'console de jeux', 'Dépôt', '2026-06-24', 'matériel audio/vidéo', 'Bon état', 1.2, 'En rayon', '2026-06-26', 50.00),
+  (2, 'canapé clic-clac', 'Dépôt', '2026-06-24', 'mobilier', 'Hors Service', 57, 'Recyclé', null, null),
+  (2, 'commode', 'Dépôt', '2026-06-24', 'mobilier', 'A réparer', 37, 'En rayon', '2026-09-14', 45.00),
+  (3, 'lave-linge', 'Collecte', '2026-08-29', 'électroménager', 'A réparer', 88, 'En rayon', '2026-09-14', 100.00),
+  (3, 'transat', 'Collecte', '2026-08-29', 'jardin', 'Hors Service', 16, 'Recyclé', null, null),
+  (3, 'sèche-cheveux', 'Collecte', '2026-08-29', 'électroménager', 'Bon état', 0.6, 'Vendu', '2026-08-31', 17.00),
+  (7, 'grille-pain', 'Dépôt', '2026-09-12', 'électroménager', 'A réparer', 0.5, 'En réparation', null, null),
+  (7, 'TV', 'Dépôt', '2026-09-12', 'matériel audio/vidéo', 'Bon état', 7.5, 'Vendu', '2026-09-15', 90.00),
+  (7, 'cadre de lit', 'Dépôt', '2026-09-12', 'mobilier',  'A réparer', 62, 'En réparation', null, null),
+  (12, 'ordinateur portable', 'Dépôt', '2026-07-09', 'matériel informatique', 'A réparer', 1.7, 'En rayon', '2026-09-15', 170.00),
+  (12, 'cafetière', 'Dépôt', '2026-07-09', 'électroménager', 'A réparer', 0.9, 'En réparation', null, null),
+  (12, 'ventilateur', 'Dépôt', '2026-07-09', 'électroménager', 'Bon état', 1.1, 'Vendu', '2026-07-10', 29.00),
+  (13, 'armoire', 'Collecte', '2026-06-27', 'mobilier', 'A réparer', 37, 'En réparation', null, null),
+  (13, 'lave-vaisselle', 'Collecte', '2026-06-27', 'électroménager',  'A réparer', 92, 'En réparation', null, null),
+  (13, 'barbecue à gaz', 'Collecte', '2026-06-27', 'jardin', 'Bon état', 23, 'Vendu', '2026-07-02', 70.00),
+  (14, 'vase', 'Dépôt', '2026-09-24', 'décoration', 'Bon état', 2, 'En rayon', '2026-09-26', 9.00),
+  (14, 'amphore', 'Dépôt', '2026-09-24', 'décoration', 'Bon état', 6.2, 'En rayon', '2026-09-26', 16.00),
+  (14, 'cache-pot de fleur', 'Dépôt', '2026-09-24', 'jardin', 'A réparer', 5.5, 'Recyclé', null, null),
+  (14, 'lampe sur pied', 'Dépôt', '2026-09-24', 'décoration', 'Bon état', 3.1, 'Vendu', '2026-09-26', 25.00),
+  (14, 'tapis de course', 'Dépôt', '2026-09-24', 'matériel de sport','A réparer', 39, 'En réparation', null, null),
+  (14, 'lit bébé', 'Dépôt', '2026-09-24', 'mobilier', 'A réparer', 21, 'En réparation', null, null),
+  (17, 'vélo', 'Dépôt', '2026-09-13', 'matériel de sport', 'Bon état', 12, 'Vendu', '2026-09-16', 109.00),
+  (17, 'vélo', 'Dépôt', '2026-09-13', 'matériel de sport', 'A réparer', 10, 'En réparation', null, null),
+  (17, 'aspirateur', 'Dépôt', '2026-09-13', 'électoménager', 'Bon état', 7, 'Vendu', '2026-09-16', 39.00),
+  (17, 'jardinière', 'Dépôt', '2026-09-13', 'jardin', 'Bon état', 6.7, 'En rayon', '2026-09-16', 20.00),
+  (17, 'tondeuse électrique', 'Dépôt', '2026-09-13', 'jardin', 'A réparer', 18, 'En réparation', null, null),
+  (18, 'canapé avec méridienne', 'Collecte', '2026-10-18', 'mobilier', 'Bon état', 61, 'En rayon', '2026-10-26', 95.00),
+  (18, 'fauteuil', 'Collecte', '2026-10-18', 'mobilier', 'Bon état', 47, 'Vendu', '2026-10-26', 65.00),
+  (18, 'fauteuil', 'Collecte', '2026-10-18', 'mobilier', 'Bon état', 47, 'Vendu', '2026-10-26', 65.00),
+  (18, 'table basse', 'Collecte', '2026-10-18', 'mobilier', 'A réparer', 15, 'En réparation', null, null),
+  (23, 'table de jardin', 'Dépôt', '2026-11-16', 'jardin', 'Bon état', 11, 'En rayon', '2026-11-27', 70.00),
+  (23, 'chaise de jardin', 'Dépôt', '2026-11-16', 'jardin', 'A réparer', 2.9, 'En réparation', null, null),
+  (23, 'chaise de jardin', 'Dépôt', '2026-11-16', 'jardin', 'A réparer', 2.9, 'En réparation', null, null),
+  (23, 'chaise de jardin', 'Dépôt', '2026-11-16', 'jardin', 'A réparer', 2.9, 'En réparation', null, null),
+  (23, 'chaise de jardin', 'Dépôt', '2026-11-16', 'jardin', 'A réparer', 2.9, 'Recyclé', null, null),
+  (23, 'parasol', 'Dépôt', '2026-11-16', 'jardin', 'Bon état', 1.8, 'En rayon', '2026-11-27', 9.00)
+RETURNING *;
+
+INSERT INTO vente (idPersonne, venteAdherent, totalPrixVente, dateVente, modeReglement)
+VALUES
+  (13, 'false', 25, '2026-02-11', 'Espèces'),
+  (14,'false', 17, '2026-09-09', 'Carte Bancaire'),
+  (15, 'false', 29, '2026-07-13', 'Carte Bancaire'),
+  (16, 'false', 109, '2026-10-14', 'Carte Bancaire'),
+  (17, 'false', 65, '2026-11-02', 'Espèces'),
+  (18, 'false', 70, '2026-07-07', 'Carte Bancaire'),
+  (3, 'true', 72, '2026-09-24', 'Carte Bancaire'),
+  (5, 'true', 20, '2026-10-02', 'Espèces'),
+  (7, 'true', 31.20, '2026-10-27', 'Espèces'),
+  (8, 'true', 12, '2026-12-03', 'Espèces'),
+  (9, 'true', 52, '2026-11-25', 'Espèces')
+RETURNING *;
+
+INSERT INTO atelier (libelleAtelier, idBenevole, dateAtelier, dureeAtelier, nbPlaces)
+VALUES
+  ('MécaCycle', 9, '2026-10-11', 120, 6),
+  ('DépannOrdi', 7, '2026-11-20', 60, 4),
+  ('RemiseCouture', 8, '2026-11-27', 90, 10),
+  ('ElecTips', 1, '2026-12-04', 120, 8)
+RETURNING *;
+
+INSERT INTO reparation (idObjet, tempsReparation, piecesDetachees, recyclage)
+VALUES
+  (85, 1.5, false, false),
+  (94, 0.5, false, false),
+  (96, 3, false, false),
+  (98, 1, false, false),
+  (100, 5.5, false, false),
+  (101, 4, false, false),
+  (105, 0.5, false, true),
+  (107, 6.5, false, false),
+  (108, 2.5, false, false),
+  (110, 4.5, false, false),
+  (113, 7.5, false, false),
+  (117, 6, false, false),
+  (119, 1, false,false),
+  (120, 1.5, false, false),
+  (121, 0.5, false, false),
+  (122, 1, true, true)
+RETURNING *;
