@@ -6,7 +6,10 @@ DELETE
 FROM participationAtelier;
 
 DELETE 
-FROM attibutionReparation;
+FROM attributionReparation;
+
+DELETE 
+FROM reparation;
 
 DELETE 
 FROM atelier;

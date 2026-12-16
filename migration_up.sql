@@ -74,7 +74,7 @@ CREATE TABLE attributionReparation (
   idObjet INTEGER NOT NULL REFERENCES objet(idObjet)
 );
 
-CREATE TABLE particiationAtelier (
+CREATE TABLE participationAtelier (
   libelleAtelier VARCHAR (50) NOT NULL REFERENCES atelier(libelleAtelier),
   idPersonne INTEGER NOT NULL REFERENCES personne(idPersonne),
   presentAtelier BOOLEAN DEFAULT false
