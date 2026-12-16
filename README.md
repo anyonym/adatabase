@@ -2,7 +2,20 @@
 
 ## Initialiser la base de données
 
-=> Doit répondre à la question : comment initialiser la base en trois commandes
+Cloner le contenu du dépôt https://github.com/anyonym/adatabase.git
+PUIS
+Ouvrir le dossier téléchargé avec un IDE type VSCode 
+
+Lancer **Docker**
+PUIS
+Dans le terminal de VSCode saisir la commande `docker compose up -d`
+*En cas d'erreur : vérifier la configuration prévue dans le fichier docker-compose.yml*
+
+Une fois le serveur correctement configuré avec **PosgreSQL** :
+1. fichier de montage **migration_up.sql** : lancer les `Run` progressivement, pour créer les tables
+2. fichier de données **seed.sql** : lancer les `Run` progressivement, pour insérer les données dans les tables correspondantes
+3. fichier de requêtes **queries.sql** : lancer les `Run` progressivement, et effectuer les requêtes 
+4. fichier de démontage **migration_down** : lancer les `Run` progressivement, pour effacer les données et supprimer les tables
 
 ## Choix de conception
 
