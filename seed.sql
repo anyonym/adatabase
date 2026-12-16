@@ -139,3 +139,60 @@ VALUES
   (39, 0.5, false, false),
   (40, 1, true, true)
 RETURNING *;
+
+INSERT INTO attributionReparation (idReparation, idBenevole, idObjet)
+VALUES
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , )
+  RETURNING *;
+
+  INSERT INTO participationAtelier (libelleAtelier, idPersonne, presentAtelier)
+VALUES
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , ),
+  (, , )
+  RETURNING *;
+
+   INSERT INTO possedeCompetence (idBenevole, idCompetence)
+VALUES
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, ),
+  (, )
+  RETURNING *;

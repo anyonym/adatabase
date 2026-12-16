@@ -67,3 +67,20 @@ CREATE TABLE reparation (
   piecesDetachees BOOLEAN DEFAULT false,
   recyclage BOOLEAN DEFAULT false
 );
+
+CREATE TABLE attributionReparation (
+  idReparation INTEGER NOT NULL REFERENCES reparation(idReparation),
+  idBenevole INTEGER NOT NULL REFERENCES benevole(idBenevole),
+  idObjet INTEGER NOT NULL REFERENCES objet(idObjet)
+);
+
+CREATE TABLE particiationAtelier (
+  libelleAtelier VARCHAR (50) NOT NULL REFERENCES atelier(libelleAtelier),
+  idPersonne INTEGER NOT NULL REFERENCES personne(idPersonne),
+  presentAtelier BOOLEAN DEFAULT false
+);
+
+CREATE TABLE possedeCompetence (
+  idBenevole INTEGER NOT NULL REFERENCES benevole(idBenevole),
+  idCompetence INTEGER NOT NULL REFERENCES competence(idCompetence)
+);

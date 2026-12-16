@@ -1,6 +1,12 @@
 -- Active: 1797260771797@@127.0.0.1@5432@adatabase
 DELETE 
-FROM reparation;
+FROM possedeCompetence;
+
+DELETE 
+FROM participationAtelier;
+
+DELETE 
+FROM attibutionReparation;
 
 DELETE 
 FROM atelier;
@@ -19,6 +25,12 @@ FROM competence;
 
 DELETE 
 FROM personne;
+
+DROP TABLE IF EXISTS possedeCompetence;
+
+DROP TABLE IF EXISTS participationAtelier;
+
+DROP TABLE IF EXISTS attributionReparation;
 
 DROP TABLE IF EXISTS reparation;
 
