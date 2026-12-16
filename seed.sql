@@ -82,7 +82,7 @@ VALUES
   (14, 'lit bébé', 'Dépôt', '2026-09-24', 'mobilier', 'A réparer', 21, 'En réparation', null, null),
   (17, 'vélo', 'Dépôt', '2026-09-13', 'matériel de sport', 'Bon état', 12, 'Vendu', '2026-09-16', 109.00),
   (17, 'vélo', 'Dépôt', '2026-09-13', 'matériel de sport', 'A réparer', 10, 'En réparation', null, null),
-  (17, 'aspirateur', 'Dépôt', '2026-09-13', 'électoménager', 'Bon état', 7, 'Vendu', '2026-09-16', 39.00),
+  (17, 'aspirateur', 'Dépôt', '2026-09-13', 'électroménager', 'Bon état', 7, 'Vendu', '2026-09-16', 39.00),
   (17, 'jardinière', 'Dépôt', '2026-09-13', 'jardin', 'Bon état', 6.7, 'En rayon', '2026-09-16', 20.00),
   (17, 'tondeuse électrique', 'Dépôt', '2026-09-13', 'jardin', 'A réparer', 18, 'En réparation', null, null),
   (18, 'canapé avec méridienne', 'Collecte', '2026-10-18', 'mobilier', 'Bon état', 61, 'En rayon', '2026-10-26', 95.00),
@@ -97,19 +97,19 @@ VALUES
   (23, 'parasol', 'Dépôt', '2026-11-16', 'jardin', 'Bon état', 1.8, 'En rayon', '2026-11-27', 9.00)
 RETURNING *;
 
-INSERT INTO vente (idPersonne, venteAdherent, totalPrixVente, dateVente, modeReglement)
+INSERT INTO vente (idPersonne, idObjet, quantite, remiseAdherent, totalPrixVente, dateVente, modeReglement)
 VALUES
-  (13, 'false', 25, '2026-02-11', 'Espèces'),
-  (14,'false', 17, '2026-09-09', 'Carte Bancaire'),
-  (15, 'false', 29, '2026-07-13', 'Carte Bancaire'),
-  (16, 'false', 109, '2026-10-14', 'Carte Bancaire'),
-  (17, 'false', 65, '2026-11-02', 'Espèces'),
-  (18, 'false', 70, '2026-07-07', 'Carte Bancaire'),
-  (3, 'true', 72, '2026-09-24', 'Carte Bancaire'),
-  (5, 'true', 20, '2026-10-02', 'Espèces'),
-  (7, 'true', 31.20, '2026-10-27', 'Espèces'),
-  (8, 'true', 12, '2026-12-03', 'Espèces'),
-  (9, 'true', 52, '2026-11-25', 'Espèces')
+  (13, 5, 1, 'false', 25, '2026-02-11', 'Espèces'),
+  (14, 11, 1, 'false', 17, '2026-09-09', 'Carte Bancaire'),
+  (15, 17, 1, 'false', 29, '2026-07-13', 'Carte Bancaire'),
+  (16, 27, 1, 'false', 109, '2026-10-14', 'Carte Bancaire'),
+  (17, 33, 1, 'false', 65, '2026-11-02', 'Espèces'),
+  (18, 20, 1, 'false', 70, '2026-07-07', 'Carte Bancaire'),
+  (3, 13, 1, 'true', 72, '2026-09-24', 'Carte Bancaire'),
+  (5, 24, 1, 'true', 20, '2026-10-02', 'Espèces'),
+  (7, 29, 1, 'true', 31.20, '2026-10-27', 'Espèces'),
+  (8, 4, 1, 'true', 12, '2026-12-03', 'Espèces'),
+  (9, 34, 1, 'true', 52, '2026-11-25', 'Espèces')
 RETURNING *;
 
 INSERT INTO atelier (libelleAtelier, idBenevole, dateAtelier, dureeAtelier, nbPlaces)
@@ -122,20 +122,20 @@ RETURNING *;
 
 INSERT INTO reparation (idObjet, tempsReparation, piecesDetachees, recyclage)
 VALUES
-  (85, 1.5, false, false),
-  (94, 0.5, false, false),
-  (96, 3, false, false),
-  (98, 1, false, false),
-  (100, 5.5, false, false),
-  (101, 4, false, false),
-  (105, 0.5, false, true),
-  (107, 6.5, false, false),
-  (108, 2.5, false, false),
-  (110, 4.5, false, false),
-  (113, 7.5, false, false),
-  (117, 6, false, false),
-  (119, 1, false,false),
-  (120, 1.5, false, false),
-  (121, 0.5, false, false),
-  (122, 1, true, true)
+  (3, 1.5, false, false),
+  (12, 0.5, false, false),
+  (14, 3, false, false),
+  (16, 1, false, false),
+  (18, 5.5, false, false),
+  (19, 4, false, false),
+  (23, 0.5, false, true),
+  (25, 6.5, false, false),
+  (26, 2.5, false, false),
+  (28, 4.5, false, false),
+  (31, 7.5, false, false),
+  (35, 6, false, false),
+  (37, 1, false,false),
+  (38, 1.5, false, false),
+  (39, 0.5, false, false),
+  (40, 1, true, true)
 RETURNING *;

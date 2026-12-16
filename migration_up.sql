@@ -44,7 +44,9 @@ CREATE TABLE objet (
 CREATE TABLE vente (
   numFacture SERIAL PRIMARY KEY,
   idPersonne INTEGER NOT NULL REFERENCES personne(idPersonne),
-  venteAdherent BOOLEAN DEFAULT false,
+  idObjet INTEGER NOT NULL REFERENCES objet(idObjet),
+  quantite INTEGER NOT NULL,
+  remiseAdherent BOOLEAN DEFAULT false,
   totalPrixVente NUMERIC (8) NOT NULL,
   dateVente TIMESTAMP NOT NULL,
   modeReglement reglement DEFAULT 'Carte Bancaire'
@@ -65,4 +67,3 @@ CREATE TABLE reparation (
   piecesDetachees BOOLEAN DEFAULT false,
   recyclage BOOLEAN DEFAULT false
 );
-
