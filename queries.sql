@@ -43,7 +43,11 @@ WHERE statutObjet != 'Recyclé';
 
 
 -- Quels bénévoles ont la compétence « électricité » ?
-
+SELECT b.idBenevole, p.nom, p.prenom
+FROM benevole b
+JOIN personne p ON p.idPersonne = b.idPersonne
+JOIN possedeCompetence c ON c.idBenevole = b.idBenevole
+WHERE c.idCompetence = 2
 
 -- Quels objets sont en rayon depuis plus de six mois et devraient être sortis ?
 SELECT nomObjet, dateBoutique
